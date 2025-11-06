@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Algorithm Runtime Comparator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Algorithm Runtime Comparator</h1>
+      <p class="sub">Pick an algorithm, choose input size & speed, then watch comparisons, swaps and a live operations/time graph.</p>
+    </header>
+
+    <main class="main-grid">
+      <section class="controls">
+        <div class="card">
+          <h2>Controls</h2>
+          <label>Algorithm
+            <select id="algorithm">
+              <option value="bubble">Bubble Sort</option>
+              <option value="insertion">Insertion Sort</option>
+              <option value="selection">Selection Sort</option>
+              <option value="merge">Merge Sort</option>
+              <option value="quick">Quick Sort</option>
+            </select>
+          </label>
+
+          <label>Input Size: <span id="sizeLabel">30</span>
+            <input id="size" type="range" min="5" max="120" value="30">
+          </label>
+
+          <label>Visual Speed: <span id="speedLabel">1x</span>
+            <input id="speed" type="range" min="0.2" max="3" step="0.1" value="1">
+          </label>
+
+          <div class="buttons">
+            <button id="generate" class="btn primary">Generate Array</button>
+            <button id="start" class="btn">Start</button>
+            <button id="pause" class="btn danger" disabled>Pause</button>
+            <button id="reset" class="btn" disabled>Reset</button>
+          </div>
+
+          <div class="stats">
+            <div>Comparisons: <span id="comparisons">0</span></div>
+            <div>Swaps/Overwrites: <span id="swaps">0</span></div>
+            <div>Elapsed: <span id="elapsed">0.000</span> s</div>
+          </div>
+        </div>
+
+        <div class="card tips">
+          <h3>Tips</h3>
+          <ul>
+            <li>Increase size to stress runtime differences. Keep speed high for big sizes.</li>
+            <li>Colors: yellow = comparing, red = swapping, green = sorted</li>
+            <li>Pause to inspect the array state; reset to run a fresh comparison.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="visualization">
+        <div class="visual-top">
+          <div id="array-container" class="array-container" aria-hidden="true"></div>
+        </div>
+
+        <div class="graph-card card">
+          <h2>Operations / Time Graph</h2>
+          <canvas id="chart" width="800" height="200"></canvas>
+          <div class="legend"><span class="dot comps"></span>Comparisons <span class="dot swaps"></span>Swaps/Overwrites</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>Made for learning — algorithm instrumentation powers the visualization.</small>
+    </footer>
+  </div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
+ 
